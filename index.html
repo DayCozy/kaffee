@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurze Umfrage</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3b2333">
+<meta name="description" content="Eine kurze Umfrage. Dauert keine Minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" id="favicon" href="data:,">
+</head>
+<body>
+<div id="app" data-mode="title">
+
+  <header class="hud">
+    <div class="xp" id="xp" aria-hidden="true">
+      <span class="xp-lbl">XP</span>
+      <div class="xp-bar" id="xpbar"></div>
+      <span class="xp-txt" id="xptxt">FRAGE 1/6</span>
+    </div>
+    <button class="btn btn-sm" id="snd" type="button" aria-pressed="false" aria-label="Ton einschalten">
+      <span class="ico" data-spr="spkOff"></span><span class="snd-txt" id="sndtxt">AUS</span>
+    </button>
+  </header>
+
+  <div class="title-block" id="title-block">
+    <h1 class="logo">UMFRAGE<span>.EXE</span></h1>
+    <p class="ver">VERSION 1.0</p>
+  </div>
+
+  <div class="scene-wrap" id="scenewrap"><canvas id="scene" aria-hidden="true"></canvas></div>
+
+  <div class="title-foot" id="title-foot">
+    <button class="start" id="start" type="button">PRESS START</button>
+    <p class="credits">&copy; 2026 MOKKA SOFT<br>1 SPIELER &middot; DAUER: 1 MIN</p>
+  </div>
+
+  <div class="talk" id="talk">
+    <div class="nametag" id="nametag">MOKKA</div>
+    <div class="dlg" id="dlg">
+      <p class="dlg-text" id="dlgtext" aria-hidden="true"></p>
+      <span class="adv" id="adv" data-spr="arrD"></span>
+    </div>
+    <div class="menu" id="menu"></div>
+  </div>
+
+  <!-- Inventar -->
+  <section class="screen" id="scr-inv" aria-labelledby="inv-h">
+    <h2 class="scr-h" id="inv-h">WAS WILLST DU<br>EINPACKEN?</h2>
+    <p class="scr-sub">Mehrfachauswahl. Nichts gewählt = Überrasch mich!</p>
+    <div class="panel">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Kategorien"></div>
+      <div class="grid" id="grid" role="tabpanel"></div>
+    </div>
+    <div class="panel bag">
+      <p class="bag-h">RUCKSACK <span class="bag-n" id="bagcount">0</span></p>
+      <p class="bag-list" id="baglist"></p>
+    </div>
+    <div class="row-btns">
+      <button class="btn btn-go" id="inv-next" type="button"><span id="inv-next-txt">WEITER</span><span data-spr="arrR"></span></button>
+    </div>
+  </section>
+
+  <!-- Datum -->
+  <section class="screen" id="scr-date" aria-labelledby="date-h">
+    <h2 class="scr-h" id="date-h">WANN HAST<br>DU ZEIT?</h2>
+    <div class="panel">
+      <p class="cal-h" id="cal-h"></p>
+      <div class="cal" id="cal"></div>
+      <p class="pick" id="pickdate">Wähl einen Tag.</p>
+    </div>
+    <div class="panel">
+      <p class="lbl">TAGESZEIT</p>
+      <div class="times" id="times"></div>
+    </div>
+    <div class="panel">
+      <label class="lbl" for="note">NOTIZ <span class="opt-l">(optional)</span></label>
+      <textarea id="note" maxlength="160" rows="3" placeholder="z. B. Lieblingscafé, Uhrzeit, ..."></textarea>
+    </div>
+    <p class="warn" id="date-warn" aria-live="polite"></p>
+    <div class="row-btns">
+      <button class="btn btn-alt" id="date-back" type="button"><span data-spr="arrL"></span>ZURÜCK</button>
+      <button class="btn btn-go" id="date-next" type="button">WEITER<span data-spr="arrR"></span></button>
+    </div>
+  </section>
+
+  <!-- Ticket -->
+  <section class="screen" id="scr-ticket" aria-labelledby="t-h">
+    <h2 class="scr-h" id="t-h">QUEST-LOG</h2>
+    <div class="ticket">
+      <div class="t-main">
+        <div class="t-top"><span>QUEST #001</span><span>HAUPTQUEST</span></div>
+        <p class="t-title" id="t-title"></p>
+        <dl class="t-rows" id="t-rows"></dl>
+        <div class="t-items" id="t-items"></div>
+      </div>
+      <div class="t-perf" aria-hidden="true"></div>
+      <div class="t-stub">
+        <span class="t-rew">BELOHNUNG:<br>1x GUTE ZEIT</span>
+        <span class="stamp">ANGE-<br>NOMMEN</span>
+      </div>
+    </div>
+    <div class="end-btns">
+      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener"></a>
+      <button class="btn" id="copy" type="button">TEXT KOPIEREN</button>
+      <button class="btn btn-alt" id="edit" type="button">ÄNDERN</button>
+    </div>
+  </section>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<noscript><p class="nojs">Diese Umfrage braucht JavaScript.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>
