@@ -3,8 +3,8 @@
    UMFRAGE.EXE  –  Einstellungen
    ========================================================= */
 const ER_NAME = "Kubilay";
-const SIE_NAME = "";          // z. B. "Lena" – dann wird sie im Dialog mit Namen angesprochen
-const WHATSAPP_NUMMER = "";   // Format 49151…  – leer = WhatsApp lässt den Kontakt auswählen
+const SIE_NAME = "Leyla";          // z. B. "Lena" – dann wird sie im Dialog mit Namen angesprochen
+const WHATSAPP_NUMMER = "4915773335248";   // Format 49151…  – leer = WhatsApp lässt den Kontakt auswählen
 
 (() => {
 /* =========================================================
